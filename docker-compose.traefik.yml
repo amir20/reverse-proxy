@@ -36,7 +36,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:ro
 
   haproxy:
-    image: haproxy:3.4.7-alpine
+    image: haproxy:3.4.9-alpine
     entrypoint: ["sh", "/usr/local/etc/haproxy/entrypoint.sh"]
     ports:
       - target: 443
@@ -46,7 +46,7 @@ services:
     networks:
       - web
     configs:
-      - source: haproxy_cfg_v1
+      - source: haproxy_cfg_v2
         target: /usr/local/etc/haproxy/haproxy.cfg
       - source: haproxy_entrypoint_v1
         target: /usr/local/etc/haproxy/entrypoint.sh
@@ -81,7 +81,7 @@ networks:
     external: true
 
 configs:
-  haproxy_cfg_v1:
+  haproxy_cfg_v2:
     file: ./haproxy/haproxy.cfg
   haproxy_entrypoint_v1:
     file: ./haproxy/entrypoint.sh
