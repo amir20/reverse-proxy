@@ -46,7 +46,7 @@ services:
     networks:
       - web
     configs:
-      - source: haproxy_cfg_v3
+      - source: haproxy_cfg_v4
         target: /usr/local/etc/haproxy/haproxy.cfg
       - source: haproxy_entrypoint_v1
         target: /usr/local/etc/haproxy/entrypoint.sh
@@ -81,7 +81,7 @@ networks:
     external: true
 
 configs:
-  haproxy_cfg_v3:
+  haproxy_cfg_v4:
     file: ./haproxy/haproxy.cfg
   haproxy_entrypoint_v1:
     file: ./haproxy/entrypoint.sh
